@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Admin console')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<div class="page">
+    <aside th:replace="~{fragments/layout :: nav}"></aside>
+
+    <main class="content">
+        <h1>Admin console</h1>
+        <p class="lead">Signed in as <strong th:text="${session.adminUsername}">admin</strong>.
+            Changes are saved to the database immediately.</p>
+
+        <p class="flash" th:if="${message}" th:text="${message}">Saved</p>
+
+        <div class="toolbar">
+            <a class="btn primary" th:href="@{/admin/articles/new}">Create New Article</a>
+            <a class="btn" th:href="@{/admin/categories/new}">Create New Category</a>
+            <a class="btn ghost" th:href="@{/logout}">Log out</a>
+        </div>
+
+        <article class="card admin-card" th:each="article : ${articles}">
+            <h2 class="card-title">
+                <a th:href="@{/articles/{id}(id=${article.id})}" th:text="${article.title}">Title</a>
+                <span class="row-actions">
+                    <a th:href="@{/admin/articles/{id}/edit(id=${article.id})}">Edit</a>
+                    <a th:href="@{/admin/articles/{id}/delete(id=${article.id})}">Delete</a>
+                </span>
+            </h2>
+            <p class="meta">
+                <span th:text="${#temporals.format(article.createdDate, 'd MMMM yyyy')}">date</span>
+                &middot;
+                <a th:href="@{/categories/{id}(id=${article.category.id})}" th:text="${article.category.name}">Category</a>
+            </p>
+            <p class="preview" th:text="${article.preview}">Preview</p>
+        </article>
+
+        <p class="empty" th:if="${#lists.isEmpty(articles)}">No articles yet.</p>
+    </main>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

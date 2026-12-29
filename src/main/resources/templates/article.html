@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${article.title})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<div class="page">
+    <aside th:replace="~{fragments/layout :: nav}"></aside>
+
+    <main class="content">
+        <article class="article-full">
+            <h1 th:text="${article.title}">Title</h1>
+            <p class="meta">
+                Created: <span th:text="${#temporals.format(article.createdDate, 'd MMMM yyyy')}">date</span>
+                &middot; Category:
+                <a th:href="@{/categories/{id}(id=${article.category.id})}" th:text="${article.category.name}">Category</a>
+            </p>
+            <!-- th:text escapes the stored text, so markup typed into an article is shown, not run -->
+            <p class="body" th:text="${article.body}">Body</p>
+            <p class="back"><a th:href="@{/articles}">&lt;&lt; Back to all articles</a></p>
+        </article>
+    </main>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

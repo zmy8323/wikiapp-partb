@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Log in')}"></head>
+<body class="login-body">
+
+<main class="login-shell">
+    <section class="login-card">
+        <div class="login-brand">
+            <img th:src="@{/images/logo.png}" alt="Wiki Application logo" class="logo large"/>
+            <h1>Wiki Application</h1>
+            <p>Log in to manage articles and categories</p>
+        </div>
+
+        <!-- Credentials travel in the request body; the browser checks that both boxes are filled -->
+        <form th:action="@{/login}" method="post" id="loginForm">
+            <div class="field">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" th:value="${username}"
+                       required maxlength="60" autocomplete="username" placeholder="Enter username"/>
+            </div>
+            <div class="field">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required maxlength="60"
+                       autocomplete="current-password" placeholder="Enter password"/>
+            </div>
+
+            <button type="submit" class="btn primary wide">Log in</button>
+
+            <p class="alert" th:if="${errorMessage}" th:text="${errorMessage}">Invalid username or password</p>
+        </form>
+
+        <p class="login-hint">Test account for marking: <code>1</code> / <code>1</code></p>
+    </section>
+</main>
+
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

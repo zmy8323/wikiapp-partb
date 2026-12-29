@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<!--
+  Shared pieces used by every page with th:replace. Keeping the head, the top bar,
+  the sidebar and the footer here means a navigation change is made once.
+-->
+<head th:fragment="head(title)">
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title th:text="${title} + ' - Wiki Application'">Wiki Application</title>
+    <link rel="icon" type="image/png" th:href="@{/images/logo.png}"/>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<!-- Top bar: logo, site name and the login state on the right -->
+<header th:fragment="header" class="topbar">
+    <a class="brand" th:href="@{/home}">
+        <img class="logo" th:src="@{/images/logo.png}" alt="Wiki Application logo"/>
+        <span class="site-name">Wiki Application</span>
+    </a>
+    <div class="account">
+        <span class="signed-in" th:if="${session.adminUsername}">
+            Signed in as <strong th:text="${session.adminUsername}">admin</strong>
+        </span>
+        <a class="account-link" th:if="${session.adminUsername}" th:href="@{/logout}">Log out</a>
+        <a class="account-link" th:unless="${session.adminUsername}" th:href="@{/login}">Log in</a>
+    </div>
+</header>
+
+<!-- Navigation pane shown on every page -->
+<aside th:fragment="nav" class="sidebar">
+    <nav>
+        <a th:href="@{/home}">Home</a>
+        <a th:href="@{/articles}">Articles</a>
+        <a th:href="@{/categories}">Categories</a>
+        <a th:href="@{/admin/articles}">Admin</a>
+    </nav>
+</aside>
+
+<footer th:fragment="footer" class="footer">
+    <p>BIT235 Object Oriented Programming &middot; Wiki Application &middot; Web master:
+        <strong>Zhuang Mingyu (S1580570)</strong></p>
+</footer>
+
+</body>
+</html>

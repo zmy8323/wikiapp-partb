@@ -1,0 +1,468 @@
+/*
+  Student Name : Zhuang Mingyu
+  Student ID   : S1580570
+  Unit         : BIT235 - Object Oriented Programming (Java OOP)
+  Assessment   : Assessment 2 - Part B (Wiki Application Project)
+  File         : style.css - one external stylesheet for every page
+*/
+
+:root {
+    --ink: #1d2b33;
+    --muted: #5d6f78;
+    --brand: #125a6b;
+    --brand-dark: #0c4250;
+    --accent: #c2703d;
+    --bg: #f3f6f7;
+    --line: #d9e2e5;
+    --card: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.55;
+}
+
+/* ---------- top bar ---------- */
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 28px;
+    background: var(--brand);
+    color: #fff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #fff;
+    text-decoration: none;
+}
+
+.logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 6px;
+}
+
+.logo.large {
+    width: 64px;
+    height: 64px;
+}
+
+.site-name {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+.account {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 14px;
+}
+
+.account-link {
+    color: #fff;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+    padding-bottom: 2px;
+}
+
+.account-link:hover {
+    border-color: #fff;
+}
+
+.signed-in strong {
+    color: #ffe0b3;
+}
+
+/* ---------- layout ---------- */
+.page {
+    display: flex;
+    align-items: flex-start;
+    gap: 26px;
+    max-width: 1160px;
+    margin: 26px auto;
+    padding: 0 24px;
+}
+
+.sidebar {
+    flex: 0 0 168px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 14px 0;
+}
+
+.sidebar nav a {
+    display: block;
+    padding: 9px 20px;
+    color: var(--brand-dark);
+    text-decoration: none;
+    font-size: 15px;
+    border-left: 3px solid transparent;
+}
+
+.sidebar nav a:hover {
+    border-left-color: var(--accent);
+    background: #eef4f6;
+}
+
+.content {
+    flex: 1;
+    min-width: 0;
+}
+
+h1 {
+    font-size: 26px;
+    margin: 0 0 6px;
+}
+
+.lead {
+    color: var(--muted);
+    margin: 0 0 18px;
+}
+
+/* ---------- article cards ---------- */
+.card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+}
+
+.card-title {
+    font-size: 19px;
+    margin: 0 0 4px;
+}
+
+.card-title a {
+    color: var(--brand-dark);
+    text-decoration: none;
+}
+
+.card-title a:hover {
+    text-decoration: underline;
+}
+
+.meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0 0 8px;
+}
+
+.meta a {
+    color: var(--brand);
+}
+
+.preview {
+    margin: 0 0 6px;
+    color: #33454e;
+}
+
+.read-more {
+    font-size: 13px;
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.read-more:hover {
+    text-decoration: underline;
+}
+
+/* ---------- single article ---------- */
+.article-full {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 22px 24px;
+}
+
+.body {
+    white-space: pre-line;
+    margin-top: 12px;
+}
+
+.back {
+    margin-top: 18px;
+    font-size: 13px;
+}
+
+/* ---------- categories ---------- */
+.category-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.category-item {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 12px;
+}
+
+.category-name {
+    font-weight: 600;
+    color: var(--brand-dark);
+    text-decoration: none;
+}
+
+.category-name:hover {
+    text-decoration: underline;
+}
+
+.count {
+    font-size: 12px;
+    color: var(--muted);
+    margin-left: 10px;
+}
+
+.category-description {
+    margin: 6px 0 0;
+    color: #42555e;
+    font-size: 14px;
+}
+
+/* ---------- admin ---------- */
+.toolbar {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin: 14px 0 18px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--brand-dark);
+    text-decoration: none;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    border-color: var(--brand);
+}
+
+.btn.primary {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+}
+
+.btn.primary:hover {
+    background: var(--brand-dark);
+}
+
+.btn.ghost {
+    background: transparent;
+}
+
+.btn.danger {
+    background: #a4342c;
+    border-color: #a4342c;
+    color: #fff;
+}
+
+.btn.wide {
+    width: 100%;
+    padding: 10px;
+    font-size: 15px;
+}
+
+.row-actions {
+    float: right;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.row-actions a {
+    margin-left: 10px;
+    color: var(--brand);
+}
+
+.row-actions a:last-child {
+    color: #a4342c;
+}
+
+.admin-card {
+    border-left: 4px solid var(--brand);
+}
+
+.flash {
+    background: #e6f3ec;
+    border: 1px solid #b7ddc7;
+    color: #215d3c;
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin: 0 0 14px;
+}
+
+.danger-card {
+    border-top: 4px solid #a4342c;
+    max-width: 520px;
+}
+
+.danger-title {
+    font-size: 17px;
+    margin: 0 0 4px;
+}
+
+.danger-name {
+    font-weight: 600;
+    margin: 0 0 4px;
+}
+
+.danger-note {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 0;
+}
+
+/* ---------- forms ---------- */
+.editor {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 20px;
+    max-width: 640px;
+}
+
+.field {
+    margin-bottom: 14px;
+}
+
+.field label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid #c6d2d6;
+    border-radius: 5px;
+    font: inherit;
+    font-size: 14px;
+    background: #fff;
+}
+
+.field textarea {
+    resize: vertical;
+}
+
+.hint {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 5px 0 0;
+}
+
+.alert {
+    background: #fdecea;
+    border: 1px solid #f2b8b5;
+    color: #8c2a20;
+    padding: 9px 12px;
+    border-radius: 5px;
+    font-size: 14px;
+    margin: 0 0 12px;
+}
+
+.empty {
+    color: var(--muted);
+    font-style: italic;
+}
+
+/* ---------- login ---------- */
+.login-body {
+    background: linear-gradient(135deg, #10485a 0%, #1f6f83 55%, #2f8fa3 100%);
+    min-height: 100vh;
+}
+
+.login-shell {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+}
+
+.login-card {
+    width: 380px;
+    background: #fff;
+    border-radius: 12px;
+    padding: 30px 30px 22px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+}
+
+.login-brand {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.login-brand h1 {
+    font-size: 22px;
+    margin: 10px 0 4px;
+}
+
+.login-brand p {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0;
+}
+
+.login-hint {
+    margin: 16px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+}
+
+code {
+    background: #eef3f5;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-size: 12px;
+}
+
+/* ---------- footer ---------- */
+.footer {
+    max-width: 1160px;
+    margin: 10px auto 26px;
+    padding: 12px 24px 0;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 13px;
+}
+
+@media (max-width: 760px) {
+    .page {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        flex: 1 1 auto;
+        width: 100%;
+    }
+}

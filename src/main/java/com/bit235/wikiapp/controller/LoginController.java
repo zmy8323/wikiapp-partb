@@ -19,7 +19,10 @@ public class LoginController {
     }
 
     @GetMapping("/login")
-    public String showLoginPage() {
+    public String showLoginPage(@RequestParam(required = false) String registered, Model model) {
+        if (registered != null) {
+            model.addAttribute("registered", true);
+        }
         return "login";
     }
 

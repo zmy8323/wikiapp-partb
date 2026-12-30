@@ -26,9 +26,13 @@
 
             <button type="submit" class="btn primary wide">Log in</button>
 
+            <p class="alert ok" th:if="${registered}">Account created. Please log in with your new details.</p>
             <p class="alert" th:if="${errorMessage}" th:text="${errorMessage}">Invalid username or password</p>
         </form>
 
+        <p class="login-hint">
+            No account yet? <a th:href="@{/register}">Create one</a>
+        </p>
         <p class="login-hint">Test account for marking: <code>1</code> / <code>1</code></p>
     </section>
 </main>

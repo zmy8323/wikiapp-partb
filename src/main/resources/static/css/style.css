@@ -446,6 +446,21 @@ code {
     font-size: 12px;
 }
 
+/* ---------- registration ---------- */
+.login-card.wide {
+    width: 420px;
+}
+
+.alert.ok {
+    background: #e8f6ec;
+    border-color: #a8d8b4;
+    color: #1d6b36;
+}
+
+.login-hint a {
+    color: var(--brand);
+}
+
 /* ---------- footer ---------- */
 .footer {
     max-width: 1160px;

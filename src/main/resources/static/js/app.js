@@ -69,6 +69,34 @@
         });
     }
 
+    // Register form: name length, password length and the two passwords must agree
+    var registerForm = document.querySelector("#registerForm");
+    if (registerForm) {
+        registerForm.addEventListener("submit", function (event) {
+            var name = registerForm.querySelector("#username").value.trim();
+            var password = registerForm.querySelector("#password").value;
+            var confirm = registerForm.querySelector("#confirmPassword").value;
+
+            if (name.length < 3 || name.length > 30) {
+                event.preventDefault();
+                showError(registerForm, "The username needs 3 to 30 characters.");
+                return;
+            }
+            if (password.length < 6) {
+                event.preventDefault();
+                showError(registerForm, "The password needs at least 6 characters.");
+                return;
+            }
+            if (password !== confirm) {
+                event.preventDefault();
+                showError(registerForm, "The two passwords do not match.");
+                return;
+            }
+            hideError(registerForm);
+            registerForm.querySelector("#username").value = name;
+        });
+    }
+
     // Login form: trim the username and stop a double submit
     var loginForm = document.querySelector("#loginForm");
     if (loginForm) {

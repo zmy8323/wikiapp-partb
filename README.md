@@ -5,8 +5,9 @@
 **Task:** Wiki Content Management and Admin Console
 
 A Spring Boot + Thymeleaf wiki with public pages for articles and categories and an
-admin console protected by a session. Data is stored in an in-memory H2 database
-through Spring Data JPA, and admin passwords are stored as BCrypt hashes.
+admin console protected by a session. New accounts can be created from the sign-up
+form at `/register`. Data is stored in an in-memory H2 database through Spring Data
+JPA, and account passwords are stored as BCrypt hashes.
 
 ## Accounts
 
@@ -41,6 +42,7 @@ mvnw.cmd test
 | `/categories` | public | Categories with description and article count |
 | `/categories/{id}` | public | Articles in that category |
 | `/login` | public | Admin login form |
+| `/register` | public | Sign-up form for a new account |
 | `/admin/articles` | admin | All articles with Edit and Delete, Create buttons |
 | `/admin/articles/new` | admin | Create article form |
 | `/admin/articles/{id}/edit` | admin | Edit article form |
@@ -57,13 +59,13 @@ mvnw.cmd test
 src/main/java/com/bit235/wikiapp
 ├── WikiappApplication.java
 ├── config      WebConfig, AdminInterceptor, DataSeeder
-├── controller  LoginController, HomeController, ArticleController,
-│               AdminArticleController, AdminCategoryController
+├── controller  LoginController, RegisterController, HomeController,
+│               ArticleController, AdminArticleController, AdminCategoryController
 ├── model       Admin, Category, Article
 ├── repository  AdminRepository, CategoryRepository, ArticleRepository
 └── service     AdminService, ArticleService, CategoryService
 src/main/resources
-├── templates   fragments/layout.html, login, home, articles, article,
+├── templates   fragments/layout.html, login, register, home, articles, article,
 │               categories, category, admin/*, error
 └── static      css/style.css, js/app.js, images/logo.png
 ```
